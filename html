@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIAU PRIME — Playbook de Lançamento (Brasil)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1F5C3D; --green-d:#123A26; --green-l:#2E7A52;
+  --gold:#C9A24A; --gold-d:#946B24;
+  --paper:#FBF8F1; --card:#F4EFE2; --ink:#23281E; --muted:#6E7365;
+  --line:#E6DECC; --white:#fff; --warn:#B9752A; --warnbg:#FBF0E1;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans); color:var(--ink); background:var(--paper); line-height:1.6; -webkit-font-smoothing:antialiased}
+a{color:var(--green-l); text-decoration:none}
+
+/* header */
+.masthead{background:var(--green); color:#fff; padding:40px 6vw 34px; position:relative; overflow:hidden}
+.masthead::after{content:""; position:absolute; right:-40px; bottom:-60px; width:260px; height:260px;
+  background:var(--gold); opacity:.08; border-radius:50%}
+.brandrow{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+.brandrow .cat{width:34px; height:34px; color:var(--gold)}
+.brandrow .cat svg{width:100%;height:100%}
+.brandrow .wm{font-family:var(--serif); font-weight:700; letter-spacing:.16em; font-size:16px}
+.masthead h1{font-family:var(--serif); font-weight:900; font-size:clamp(28px,4.4vw,46px); line-height:1.05; max-width:20ch}
+.masthead .sub{margin-top:14px; font-size:clamp(15px,1.7vw,18px); color:#D7E4DA; max-width:60ch}
+.masthead .meta{margin-top:20px; font-size:13px; color:#A9C0B2; letter-spacing:.02em}
+.masthead .meta b{color:var(--gold)}
+
+/* layout */
+.wrap{max-width:1180px; margin:0 auto; padding:0 6vw; display:grid; grid-template-columns:230px 1fr; gap:52px; align-items:start}
+.toc{position:sticky; top:24px; padding:28px 0; font-size:13.5px}
+.toc h4{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-d); margin-bottom:14px}
+.toc ol{list-style:none; counter-reset:t}
+.toc li{counter-increment:t; margin:0 0 3px}
+.toc a{display:block; padding:7px 10px 7px 30px; border-radius:8px; color:var(--muted); position:relative; transition:.15s}
+.toc a::before{content:counter(t,decimal-leading-zero); position:absolute; left:8px; color:var(--gold); font-weight:600; font-size:11px; top:9px}
+.toc a:hover{background:var(--card); color:var(--ink)}
+
+main{padding:36px 0 80px; min-width:0}
+section{margin-bottom:46px; scroll-margin-top:20px}
+section > h2{font-family:var(--serif); font-weight:700; font-size:clamp(23px,3vw,32px); line-height:1.12; color:var(--green-d);
+  display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+section > h2 .no{font-size:15px; font-weight:700; color:#fff; background:var(--gold); border-radius:8px;
+  padding:3px 10px; font-family:var(--sans); flex:none; align-self:center}
+.lede{font-size:16px; color:var(--muted); margin:0 0 20px; max-width:70ch}
+h3{font-family:var(--serif); font-weight:600; font-size:19px; color:var(--ink); margin:24px 0 8px}
+p{margin:0 0 12px; max-width:72ch}
+ul,ol.list{margin:0 0 14px 0; padding-left:0; list-style:none; max-width:74ch}
+ul li,ol.list li{position:relative; padding-left:22px; margin-bottom:8px}
+ul li::before{content:""; position:absolute; left:2px; top:10px; width:7px; height:7px; border-radius:2px; background:var(--gold); transform:rotate(45deg)}
+ol.list{counter-reset:c}
+ol.list li{counter-increment:c}
+ol.list li::before{content:counter(c); position:absolute; left:0; top:1px; width:19px; height:19px; background:var(--green); color:#fff;
+  border-radius:50%; font-size:11px; font-weight:700; display:grid; place-items:center; font-family:var(--sans)}
+strong{color:var(--ink); font-weight:600}
+
+/* callouts */
+.callout{border-radius:14px; padding:20px 22px; margin:18px 0; border:1px solid var(--line); background:var(--card)}
+.callout .ct{font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px}
+.callout.solution{background:#EAF3EC; border-color:#CBE1D2}
+.callout.solution .ct{color:var(--green)}
+.callout.warn{background:var(--warnbg); border-color:#EBD6BC}
+.callout.warn .ct{color:var(--warn)}
+.callout.tip{background:#FBF3DC; border-color:#EBDCA9}
+.callout.tip .ct{color:var(--gold-d)}
+.callout p:last-child, .callout ul:last-child{margin-bottom:0}
+
+/* phases */
+.phases{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:18px 0}
+.phase{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:20px; border-top:4px solid var(--green)}
+.phase:nth-child(2){border-top-color:var(--gold)}
+.phase:nth-child(3){border-top-color:var(--green-l)}
+.phase .ph{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-d); font-weight:700}
+.phase h4{font-family:var(--serif); font-size:18px; margin:4px 0 2px; color:var(--green-d)}
+.phase .wk{font-size:12.5px; color:var(--muted); margin-bottom:10px}
+.phase ul{margin:0} .phase ul li{font-size:13.5px; padding-left:18px; margin-bottom:6px}
+.phase ul li::before{top:8px; width:6px; height:6px}
+
+/* tables */
+.tbl{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px; background:var(--white);
+  border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.tbl th{background:var(--green); color:#fff; text-align:left; padding:11px 14px; font-weight:600; font-size:12.5px; letter-spacing:.02em}
+.tbl td{padding:10px 14px; border-top:1px solid var(--line); vertical-align:top}
+.tbl tr:nth-child(even) td{background:#FCFAF4}
+.tbl td strong{color:var(--green-d)}
+
+/* checklist */
+.check{list-style:none; padding:0; margin:14px 0; max-width:74ch}
+.check li{position:relative; padding:9px 0 9px 34px; border-bottom:1px dashed var(--line); font-size:14.5px}
+.check li::before{content:""; position:absolute; left:0; top:9px; width:20px; height:20px; border:2px solid var(--gold);
+  border-radius:6px; background:var(--white)}
+.check li::after{content:"✓"; position:absolute; left:4px; top:7px; color:var(--gold); font-weight:700; font-size:14px}
+
+/* kpi */
+.kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0}
+.kpi{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.kpi .k{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-d); font-weight:700}
+.kpi .v{font-family:var(--serif); font-weight:700; font-size:15px; color:var(--green-d); margin-top:6px; line-height:1.35}
+
+.tags{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px}
+.tag{background:var(--card); border:1px solid var(--line); color:var(--green-d); font-size:12.5px; font-weight:500; padding:5px 12px; border-radius:20px}
+
+.foot{border-top:1px solid var(--line); padding:26px 6vw; text-align:center; color:var(--muted); font-size:12.5px}
+.foot b{color:var(--green-d)}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr; gap:0; padding:0 6vw}
+  .toc{position:static; padding:22px; background:var(--card); border-radius:14px; margin-top:26px}
+  .toc ol{columns:2; column-gap:16px}
+  .phases,.kpis{grid-template-columns:1fr}
+  main{padding-top:26px}
+  .tbl{display:block; overflow-x:auto; white-space:nowrap}
+}
+@media print{
+  .toc{display:none} .wrap{display:block; max-width:none; padding:0 12mm}
+  .masthead{background:#fff!important; color:#000; padding:0 0 12px}
+  .masthead::after{display:none} .masthead .sub{color:#333} .brandrow .cat{color:var(--gold)}
+  .masthead h1,.masthead .wm{color:#000} .masthead .meta{color:#555}
+  section{break-inside:avoid} body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brandrow"><span class="cat"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M463.46 37.008l-30.694 50.738-7.043-2.28c-27.146-8.797-71.525-7.15-97.6.11L321.22 87.5l-28.68-48.543c-33.63 69.254-32.264 117.56-14.79 148.574 18.71 33.208 57.378 49.09 99.117 48.574 48.743-.606 88.968-19.665 107.035-54.194 16.918-32.332 15.684-80.456-20.443-144.902zM323.935 137.594c18.45.1 29.36 15.338 31.462 36.644-37.11 17.91-53.963 3.398-61.173-26.545 11.382-7.063 21.324-10.144 29.71-10.1zm109.26 0c8.385-.045 18.328 3.036 29.71 10.1-7.21 29.942-24.064 44.454-61.174 26.544 2.104-21.306 13.014-36.545 31.463-36.644zm-293.553 50.96c-1.226-.01-2.446-.003-3.66.018-30.175.536-56.142 10.59-75.743 26.574-43.444 35.43-57.27 100.752-12.824 166.192 20.293 33.995 44.432 54.24 70.797 64.187 32.85 12.395 66.655 8.823 99.94 4.114 33.284-4.71 65.854-10.63 96.896-8.42 31.04 2.212 62.09 10.18 90.505 41.165 19.374 21.125 46.887-1.627 23.82-24.156-35.024-34.207-72.527-47.42-109.377-50.04-36.85-2.62-72.2 4.698-104.207 9.228-32.007 4.53-60.272 6.552-84.558-2.61-14.39-5.43-28.308-14.802-41.55-31.142h351.744c13.673-52.293 14.867-106.368 1.873-142.072-19.765 8.49-42.412 12.9-66.2 13.197h-.002c-29.85.37-59.458-6.925-82.907-22.823-4.647 3.012-9.407 6.23-14.292 9.685l-5.734 4.057-5.49-4.382c-46.63-37.2-91.028-52.48-129.03-52.773z"></path></svg></span><span class="wm">MIAU PRIME</span></div>
+  <h1>Playbook de Lançamento — Brasil</h1>
+  <div class="sub">Ativar a marca de areia higiênica natural nas redes e nos marketplaces já — mesmo antes da embalagem final ficar pronta — sem prejudicar a reputação da marca.</div>
+  <div class="meta">Mercado Livre + Shopee · Orgânico + Tráfego pago · <b>Estratégia de soft launch com Edição de Lançamento</b> · Julho de 2026</div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <h4>Índice</h4>
+    <ol>
+      <li><a href="#s1">A jogada (resumo)</a></li>
+      <li><a href="#s2">Posicionamento & público</a></li>
+      <li><a href="#s3">Embalagem provisória</a></li>
+      <li><a href="#s4">Linha do tempo</a></li>
+      <li><a href="#s5">Conteúdo orgânico</a></li>
+      <li><a href="#s6">Marketplaces (ML + Shopee)</a></li>
+      <li><a href="#s7">Mídia paga</a></li>
+      <li><a href="#s8">Preço, oferta & recorrência</a></li>
+      <li><a href="#s9">Métricas & metas</a></li>
+      <li><a href="#s10">Riscos & mitigação</a></li>
+      <li><a href="#s11">Checklist pra lançar</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <section id="s1">
+    <h2><span class="no">01</span> A jogada — em uma frase</h2>
+    <p class="lede">Lançar agora como <strong>“Edição de Lançamento”</strong>, com embalagem provisória honesta (saco neutro + rótulo da marca), ativando conteúdo orgânico e tráfego pago desde o primeiro dia, vendendo em Mercado Livre e Shopee, e usando os primeiros clientes para plantar as avaliações que destravam o ranking.</p>
+    <p>O gargalo da embalagem final <strong>não precisa travar o lançamento</strong> — precisa ser contornado de um jeito que não gere devolução nem avaliação ruim. Este playbook cobre os primeiros <strong>90 dias</strong>, divididos em Pré-lançamento, Lançamento e Escala.</p>
+    <div class="callout tip">
+      <div class="ct">Princípio que guia tudo</div>
+      <p>Numa marca nova, <strong>as primeiras 20–50 avaliações valem mais que qualquer anúncio</strong>. Toda decisão abaixo protege essa base: o que o cliente vê no anúncio tem que ser exatamente o que chega na casa dele.</p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span> Posicionamento & público</h2>
+    <p class="lede">Premium acessível: a performance de controle de odor das areias de referência, com o apelo natural (mandioca) e o preço de quem produz no Brasil.</p>
+    <h3>Mensagem central</h3>
+    <p><strong>“Areia natural de mandioca que elimina o odor — sem poeira, sem culpa.”</strong> O benefício-herói é o <strong>controle total de odor</strong> (a objeção nº 1 da categoria); o natural/biodegradável e a baixa poeira são os reforços que justificam o “premium”.</p>
+    <h3>Público prioritário</h3>
+    <ul>
+      <li><strong>Tutor incomodado com cheiro/poeira</strong> — mora em apartamento, sente o odor, tem gato dentro de casa o dia todo.</li>
+      <li><strong>Tutor consciente</strong> — valoriza natural, biodegradável, “não tóxico”, produto brasileiro.</li>
+      <li><strong>Lar multi-gatos / criadores</strong> — volume e recompra alta (entra forte quando sair o 20kg).</li>
+    </ul>
+    <h3>Ângulos pra testar na comunicação</h3>
+    <div class="tags">
+      <span class="tag">Fim do odor</span><span class="tag">Baixa poeira / saúde respiratória</span>
+      <span class="tag">Natural & biodegradável</span><span class="tag">Rende mais / economia</span>
+      <span class="tag">Gato aprova</span><span class="tag">Produto brasileiro</span>
+    </div>
+    <p>Três linhas para o lançamento: <strong>Natural Original</strong> (carro-chefe), <strong>Lavanda</strong> (perfumada) e <strong>Carvão Ativado</strong> (multi-gatos / odor extremo).</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span> A embalagem provisória — resolvendo o gargalo</h2>
+    <p class="lede">Dá pra vender sem a embalagem final. O que não dá é anunciar o saco bonito e entregar um saco genérico sem aviso — isso vira “produto diferente do anunciado”.</p>
+    <div class="callout warn">
+      <div class="ct">Por que evitar o “acabou a embalagem” na entrega</div>
+      <p>Se o anúncio mostra o saco da marca e chega um saco genérico, o cliente abre reclamação, pede devolução e deixa nota baixa — e o Mercado Livre/Shopee suspendem o anúncio por divergência. Pelo Código de Defesa do Consumidor, a propaganda <strong>vincula</strong>: o cliente pode exigir o que foi anunciado. Numa marca recém-nascida, uma sequência de avaliações ruins no lançamento é quase irreversível.</p>
+    </div>
+    <div class="callout solution">
+      <div class="ct">A saída: saco neutro + rótulo da marca</div>
+      <p>Compre saco kraft/branco de 4kg e mande imprimir <strong>etiqueta adesiva</strong> com a identidade MIAU PRIME. É barato, sai em poucos dias em qualquer gráfica, e faz a marca chegar na casa do cliente (o que vira unboxing e conteúdo). <strong>Fotografe o saco já rotulado</strong> e use essas fotos no anúncio — assim o que é mostrado é o que chega.</p>
+    </div>
+    <h3>O que o rótulo precisa ter</h3>
+    <ul>
+      <li><strong>Marca:</strong> logo, nome da linha (Natural / Lavanda / Carvão Ativado), claims (“100% natural à base de mandioca”, “controle de odor”, “baixa poeira”, “biodegradável”).</li>
+      <li><strong>Obrigatório:</strong> peso líquido, lote e validade, dados do fabricante/responsável (razão social + CNPJ), SAC/contato, composição, modo de uso, “produto brasileiro”.</li>
+      <li><strong>Confirme</strong> as exigências de rotulagem/registro aplicáveis à categoria de areia higiênica antes de escalar (regras de produto de higiene animal + normas de rotulagem).</li>
+    </ul>
+    <div class="callout tip">
+      <div class="ct">Transforme a limitação em gatilho</div>
+      <p>Comunique como <strong>“Edição de Lançamento — Lote Provisório”</strong>: primeiros clientes, quantidade limitada, preço de introdução. A transparência vira escassez e exclusividade, em vez de desculpa.</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span> Linha do tempo — 90 dias</h2>
+    <div class="phases">
+      <div class="phase">
+        <div class="ph">Fase 0</div>
+        <h4>Pré-lançamento</h4>
+        <div class="wk">Semanas -2 a 0</div>
+        <ul>
+          <li>Rótulo provisório aprovado e impresso</li>
+          <li>Perfis IG/TikTok prontos (bio, destaques, 6+ posts)</li>
+          <li>Lojas ML e Shopee abertas, SKUs cadastrados</li>
+          <li>Pré-venda / lista de espera no ar</li>
+          <li>Seeding: kits pra micro-tutores e sua rede</li>
+          <li>15–20 criativos produzidos</li>
+          <li>10–20 “early buyers” recrutados p/ avaliar no dia 1</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ph">Fase 1</div>
+        <h4>Lançamento</h4>
+        <div class="wk">Semanas 1 a 4</div>
+        <ul>
+          <li>Go live nos marketplaces + anúncio no social</li>
+          <li>Oferta de intro + cupom 1ª compra + combo</li>
+          <li>Disparar as avaliações plantadas (com foto)</li>
+          <li>Ligar campanhas pagas (topo + retargeting)</li>
+          <li>Ritmo: 3–4 conteúdos/semana + stories diários</li>
+          <li>Responder 100% das dúvidas/avaliações</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ph">Fase 2</div>
+        <h4>Escala</h4>
+        <div class="wk">Semanas 5 a 12</div>
+        <ul>
+          <li>Escalar criativos e anúncios vencedores</li>
+          <li>Cortar o que não converte</li>
+          <li>Assinatura/recompra + combos maiores</li>
+          <li>Buscar Full, Buy Box e Loja Oficial</li>
+          <li>Migrar pra embalagem final quando pronta</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">05</span> Conteúdo orgânico — o motor</h2>
+    <p class="lede">O orgânico constrói a marca e alimenta o pago (todo criativo bom vira anúncio). Demonstração é o formato que mais converte e viraliza nessa categoria.</p>
+    <h3>Os 4 pilares</h3>
+    <table class="tbl">
+      <tr><th>Pilar</th><th>Objetivo</th><th>Exemplos de post</th></tr>
+      <tr><td><strong>Educação</strong></td><td>Autoridade + SEO social</td><td>“Por que a areia certa importa pra saúde respiratória do gato”; poeira; mandioca vs argila; sustentabilidade</td></tr>
+      <tr><td><strong>Demonstração</strong></td><td>Converter (prova visual)</td><td>Teste de aglomeração; before/after de odor; teste de poeira; “7 dias sem trocar”</td></tr>
+      <tr><td><strong>Lifestyle / UGC</strong></td><td>Desejo + prova social</td><td>Gato usando; depoimento de tutor; “meu gato aprovou”; reposts</td></tr>
+      <tr><td><strong>Marca / bastidores</strong></td><td>Conexão + transparência</td><td>Lote de lançamento; produto brasileiro; história da marca</td></tr>
+    </table>
+    <h3>Calendário semanal-modelo</h3>
+    <table class="tbl">
+      <tr><th>Dia</th><th>Formato</th><th>Pilar</th></tr>
+      <tr><td>Seg</td><td>Reel de demonstração</td><td>Demonstração</td></tr>
+      <tr><td>Qua</td><td>Carrossel educativo</td><td>Educação</td></tr>
+      <tr><td>Sex</td><td>Reel UGC / depoimento</td><td>Lifestyle</td></tr>
+      <tr><td>Diário</td><td>Stories (enquete, prova, link)</td><td>Todos</td></tr>
+    </table>
+    <h3>Banco de hooks para Reels (primeiros 3s)</h3>
+    <ul>
+      <li>“Se a casa cheira a caixa de areia mesmo depois de limpar, o problema não é você.”</li>
+      <li>“Fiquei 7 dias sem trocar a areia. Olha o que aconteceu com o cheiro.”</li>
+      <li>“Seu gato espirra perto da caixa? Pode ser a poeira da areia.”</li>
+      <li>“Mandioca x argila: joguei água nas duas. Veja o que aglomera melhor.”</li>
+      <li>“Quanto de areia você joga fora por mês? Fiz a conta.”</li>
+      <li>“3 sinais de que sua areia é ruim — e você nem percebeu.”</li>
+      <li>“Antes e depois: 1 semana com areia natural de mandioca.”</li>
+      <li>“A areia que fez o cheiro de xixi de gato sumir.”</li>
+    </ul>
+    <div class="callout tip">
+      <div class="ct">Motor de UGC</div>
+      <p>Ofereça cupom/brinde em troca de vídeo de tutor usando o produto; reposte tudo. Você já é influencer e tem rede — use o seeding para gerar as primeiras 10–15 provas sociais reais antes mesmo do go live.</p>
+    </div>
+    <p><em>Cuidado com claims:</em> só afirme “pode dar descarga / flushable” se for verdade e validado — claim de banheiro errado gera reclamação e problema regulatório.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">06</span> Marketplaces — Mercado Livre + Shopee</h2>
+    <p class="lede">É onde está a intenção de compra pronta. Ranking e conversão dependem de listagem forte, primeiras avaliações e logística.</p>
+    <h3>Anatomia do anúncio campeão</h3>
+    <ol class="list">
+      <li><strong>Título com termos de busca.</strong> Fórmula: <em>Produto + Atributos + Marca + Peso</em>.<br>Ex.: “Areia Higiênica para Gatos Natural de Mandioca 4kg Biodegradável Controle de Odor Baixa Poeira — MIAU PRIME”.</li>
+      <li><strong>6–8 fotos:</strong> saco rotulado (capa), infográfico de benefícios, modo de uso, comparativo de aglomeração, gato/lifestyle, selo natural, peso/tamanho. Fundo branco na capa (regra ML).</li>
+      <li><strong>Descrição estruturada:</strong> benefícios em bullets, composição, modo de uso, perguntas frequentes, sobre a marca.</li>
+      <li><strong>Ficha técnica completa</strong> (peso, tipo, aroma, indicação) — melhora ranking e reduz dúvida.</li>
+    </ol>
+    <h3>Avaliações (o que destrava o ranking)</h3>
+    <ul>
+      <li>Plante as <strong>primeiras 10–20 avaliações com foto</strong> via early buyers e seeding nos primeiros dias.</li>
+      <li>Pós-venda: mensagem de agradecimento + card na caixa pedindo avaliação (sem incentivo proibido pela plataforma).</li>
+      <li>Responda todas as avaliações e perguntas — inclusive as negativas, com solução.</li>
+    </ul>
+    <h3>Logística & buy box</h3>
+    <ul>
+      <li><strong>Mercado Envios Full</strong> e <strong>Shopee Envios</strong>: melhoram ranking, prazo e frete grátis (decisivo na conversão).</li>
+      <li>Frete grátis a partir de um valor → empurra pro combo.</li>
+    </ul>
+    <h3>Ads internos (fundo de funil)</h3>
+    <ul>
+      <li><strong>Mercado Ads (Product Ads):</strong> captura quem já busca “areia de gato”. Comece com ACOS-alvo conservador e escale os anúncios lucrativos.</li>
+      <li><strong>Shopee Ads (busca + descoberta):</strong> lance em palavras-chave da categoria; use as promoções relâmpago e cupons da plataforma no lançamento.</li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <h2><span class="no">07</span> Mídia paga — Meta + Ads de marketplace</h2>
+    <p class="lede">Como areia é recompra mensal, o valor do cliente (LTV) é alto — dá pra investir mais na primeira venda do que parece. Comece medindo por custo por venda, não por curtida.</p>
+    <h3>Estrutura de campanha (Meta Ads)</h3>
+    <table class="tbl">
+      <tr><th>Etapa</th><th>Objetivo</th><th>Público</th><th>Criativo</th></tr>
+      <tr><td><strong>Topo</strong></td><td>Reconhecimento / vídeo</td><td>Amplo + interesses (gatos, pet)</td><td>Reels de demonstração</td></tr>
+      <tr><td><strong>Meio</strong></td><td>Tráfego / engajamento</td><td>Lookalike de engajados</td><td>Carrossel de benefícios + prova</td></tr>
+      <tr><td><strong>Fundo</strong></td><td>Conversão / retargeting</td><td>Viu vídeo, visitou perfil/loja, add to cart</td><td>Oferta + depoimento + urgência</td></tr>
+    </table>
+    <h3>Divisão de verba sugerida (início)</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Fundo + retargeting</div><div class="v">~50% — colhe a demanda mais quente</div></div>
+      <div class="kpi"><div class="k">Ads de marketplace</div><div class="v">~30% — intenção de compra pronta</div></div>
+      <div class="kpi"><div class="k">Topo (abastecer)</div><div class="v">~20% — enche o funil de novos</div></div>
+    </div>
+    <div class="callout tip">
+      <div class="ct">Regra de eficiência</div>
+      <p>Todo criativo pago que performa vira post orgânico (e vice-versa). Isso resolve a tensão orgânico×pago: um único Reel de demonstração serve de anúncio de topo, post de feed e prova em retargeting.</p>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2><span class="no">08</span> Preço, oferta & recorrência</h2>
+    <p class="lede">Posicione entre a argila popular (mais barata) e a natural importada (mais cara). Não compita só em preço — compita em “natural + sem odor + brasileiro”.</p>
+    <h3>Como precificar</h3>
+    <ol class="list">
+      <li>Levante o custo real por saco 4kg (produto + saco + rótulo + embalagem de envio).</li>
+      <li>Benchmark ao vivo: pesquise 5–8 concorrentes de areia natural/vegetal 4kg no ML e Shopee e veja a faixa praticada.</li>
+      <li>Defina preço cheio + <strong>preço de intro de lançamento</strong> (desconto por tempo/quantidade limitada).</li>
+      <li>Garanta margem que aguente o frete grátis e os ads de marketplace.</li>
+    </ol>
+    <h3>Alavancas de oferta</h3>
+    <ul>
+      <li><strong>Combo 3 linhas</strong> (experimentar tudo) e <strong>kit 3× da mesma</strong> (estoque do mês).</li>
+      <li><strong>Cupom 1ª compra</strong> + <strong>cupom de recompra</strong> na caixa.</li>
+      <li><strong>Assinatura / recompra mensal</strong> — areia acaba de forma previsível; ofereça recompra com desconto e lembrete no WhatsApp. É aqui que está a margem e a retenção.</li>
+      <li><strong>Programa indique</strong> — tutor indica tutor.</li>
+    </ul>
+  </section>
+
+  <section id="s9">
+    <h2><span class="no">09</span> Métricas & metas por fase</h2>
+    <p class="lede">Meça pouca coisa, mas a certa. A estrela do negócio de areia é a <strong>taxa de recompra</strong>.</p>
+    <table class="tbl">
+      <tr><th>Frente</th><th>Métrica-chave</th><th>Onde olhar</th></tr>
+      <tr><td>Orgânico</td><td>Alcance, salvamentos, seguidores, nº de UGC</td><td>IG/TikTok Insights</td></tr>
+      <tr><td>Marketplace</td><td>Conversão da página, nota, posição de busca, % Full</td><td>Painel ML / Shopee</td></tr>
+      <tr><td>Pago</td><td>CAC, ROAS (Meta), ACOS (marketplace)</td><td>Gerenciador + Ads internos</td></tr>
+      <tr><td>Negócio</td><td>Pedidos/dia, ticket médio, <strong>taxa de recompra</strong></td><td>Planilha / ERP</td></tr>
+    </table>
+    <div class="kpis">
+      <div class="kpi"><div class="k">30 dias</div><div class="v">Anúncios no ar, 20+ avaliações, nota ≥ 4,7, primeiras vendas diárias</div></div>
+      <div class="kpi"><div class="k">60 dias</div><div class="v">Anúncios lucrativos escalando, Full ativo, recompra começando</div></div>
+      <div class="kpi"><div class="k">90 dias</div><div class="v">Base de recompra + assinatura, embalagem final, expansão de SKUs</div></div>
+    </div>
+    <p><em>Ajuste os números às suas metas reais de faturamento e ao custo do produto.</em></p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="no">10</span> Riscos & mitigação</h2>
+    <table class="tbl">
+      <tr><th>Risco</th><th>Como mitigar</th></tr>
+      <tr><td>Divergência anúncio × entrega</td><td>Rótulo na embalagem provisória; fotografar o que realmente envia</td></tr>
+      <tr><td>Primeiras avaliações ruins</td><td>Seeding + early buyers + QA rígido de envio + pós-venda ativo</td></tr>
+      <tr><td>Ruptura de estoque no meio do hype</td><td>Controlar volume da pré-venda; comunicar “lote limitado”</td></tr>
+      <tr><td>Guerra de preço com argila popular</td><td>Competir em valor (natural, sem odor, brasileiro), não em preço puro</td></tr>
+      <tr><td>Claim indevido (flushable, saúde)</td><td>Só afirmar o que é comprovável; validar rotulagem</td></tr>
+    </table>
+  </section>
+
+  <section id="s11">
+    <h2><span class="no">11</span> Checklist — pronto pra lançar</h2>
+    <ul class="check">
+      <li>Rótulo provisório aprovado, impresso e aplicado nos sacos</li>
+      <li>Fotos dos sacos rotulados + infográficos prontos</li>
+      <li>Perfis IG/TikTok otimizados (bio, destaques, 6+ posts publicados)</li>
+      <li>Lojas ML e Shopee abertas, 3 SKUs cadastrados e revisados</li>
+      <li>Títulos, descrições e fichas técnicas otimizados</li>
+      <li>Preço cheio + preço de intro + cupom de 1ª compra definidos</li>
+      <li>Combo e kit configurados</li>
+      <li>Logística Full/Shopee Envios ativada</li>
+      <li>10–20 early buyers combinados para avaliar no dia 1</li>
+      <li>Seeding enviado a micro-tutores; UGC começando a chegar</li>
+      <li>15–20 criativos prontos (orgânico + pago)</li>
+      <li>Campanhas Meta (topo/meio/fundo) e Ads de marketplace montadas</li>
+      <li>Fluxo de pós-venda + pedido de avaliação pronto</li>
+      <li>Estoque conferido vs. previsão da pré-venda</li>
+    </ul>
+  </section>
+
+  </main>
+</div>
+
+<div class="foot"><b>MIAU PRIME</b> — Playbook de Lançamento · Documento interno de marketing · Ajuste metas e preços ao custo real do produto.</div>
+
+</body>
+</html>
